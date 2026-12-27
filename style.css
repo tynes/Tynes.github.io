@@ -1,0 +1,336 @@
+/* A small adaptation of Tufte CSS 1.9.0 for this page.
+   https://edwardtufte.github.io/tufte-css/ · See assets/LICENSE.txt. */
+@font-face {
+  font-family: et-book;
+  src: url("assets/et-book-roman.woff") format("woff");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: et-book;
+  src: url("assets/et-book-italic.woff") format("woff");
+  font-style: italic;
+  font-display: swap;
+}
+
+html {
+  font-size: 93.75%;
+}
+
+body {
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 0 6%;
+  font-family: et-book, Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: 1.35rem;
+  line-height: 1.4;
+  color: #111;
+  background: white;
+}
+
+article {
+  padding: clamp(2rem, 4vw, 3.5rem) 0;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+h1 {
+  margin: 0;
+  font-weight: normal;
+  font-size: clamp(2.7rem, 7.8vw, 4.1rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+address {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: .15rem;
+  font-style: normal;
+  overflow-wrap: anywhere;
+}
+
+button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+[role="tablist"]:not([hidden]) {
+  display: flex;
+  gap: 1.65rem;
+  margin-top: 1.45rem;
+}
+
+[role="tab"] {
+  color: #666;
+  border-bottom: 2px solid transparent;
+  font-size: 1.1em;
+}
+
+[role="tab"]:hover,
+[role="tab"][aria-selected="true"] {
+  color: #111;
+}
+
+[role="tab"][aria-selected="true"] {
+  border-bottom-color: currentColor;
+}
+
+[role="tabpanel"] {
+  margin-top: 1.35rem;
+}
+
+ul {
+  margin: 0;
+  padding-left: 1.35rem;
+  text-wrap: pretty;
+}
+
+ul + ul {
+  border-top: 1px solid #aaa;
+  margin-top: 1.4rem;
+  padding-top: 1.4rem;
+}
+
+li + li {
+  margin-top: .45rem;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+  text-decoration-thickness: .05em;
+  text-decoration-color: #888;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+.carousel {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, clamp(34rem, 100svh - 18rem, 40rem)) 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: .7rem min(2vw, 2rem);
+  text-align: center;
+}
+
+.carousel button {
+  display: grid;
+  place-items: center;
+}
+
+.carousel button:hover {
+  color: #666;
+}
+
+.carousel svg {
+  width: 1.85rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+/* Keep the arrows in place when switching between photos and text. */
+.slides {
+  position: relative;
+  container-type: inline-size;
+  display: grid;
+  align-items: center;
+}
+
+.slides img, .steps {
+  cursor: zoom-in;
+}
+
+.slides > * {
+  grid-area: 1 / 1;
+  margin: 0;
+}
+
+.slides > [aria-hidden="true"] {
+  visibility: hidden;
+}
+
+.slides img {
+  display: block;
+  width: calc(100% - 3rem);
+  margin: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.slides .landscape {
+  width: 100%;
+  aspect-ratio: auto;
+}
+
+/* Keep the tweet at its native proportions and hide its right-edge scan line. */
+.slides .tweet {
+  height: 100cqi;
+  width: auto;
+  aspect-ratio: 388 / 515;
+}
+
+.tweet {
+  clip-path: inset(0 1% 0 0);
+}
+
+.steps {
+  box-sizing: border-box;
+  aspect-ratio: 1;
+  width: 100%;
+  display: grid;
+  border: 1px solid #999;
+  padding: 3.8cqi;
+  font-size: 2.8cqi;
+  line-height: 1.17;
+}
+
+.steps dl, dialog dl {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+dt {
+  text-align: left;
+  font-style: italic;
+  font-size: 1.34em;
+}
+
+dd {
+  text-align: right;
+  text-wrap: balance;
+  margin: .28em 0 0 4%;
+}
+
+.carousel .expand {
+  position: absolute;
+  top: 0;
+  right: -.75rem;
+  width: 44px;
+  cursor: zoom-in;
+}
+
+.slides:has(.steps[aria-hidden="false"]) .expand {
+  right: 0;
+}
+
+.expand svg {
+  width: clamp(1rem, 3.4cqi, 1.35rem);
+}
+
+dialog {
+  width: min(46rem, 82vw);
+  max-height: 85svh;
+  padding: 0 clamp(1rem, 4vw, 2rem) 1.35rem;
+  color: inherit;
+  background: white;
+  border: 1px solid #666;
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 35%);
+}
+
+dialog form {
+  position: sticky;
+  top: 0;
+  background: white;
+  text-align: right;
+}
+
+dialog button {
+  text-decoration: underline;
+}
+
+dialog dl {
+  gap: 1.15rem;
+  line-height: 1.28;
+}
+
+dialog:has(img) {
+  --image-size: max(40rem, 100svh - 8rem);
+  width: fit-content;
+  max-width: 92vw;
+  max-height: 92svh;
+  padding: 0 .6rem .6rem;
+}
+
+dialog figure {
+  margin: 0;
+  text-align: center;
+}
+
+dialog img {
+  display: block;
+  width: min(92vw, var(--image-size));
+  max-height: var(--image-size);
+  object-fit: contain;
+}
+
+dialog .landscape {
+  width: auto;
+  max-width: 92vw;
+}
+
+dialog .tweet {
+  width: min(92vw, var(--image-size) * 388 / 515);
+}
+
+figcaption {
+  margin-top: .8rem;
+  font-style: italic;
+}
+
+.slides p {
+  font-size: clamp(1.35rem, 3.5vw, 2rem);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.counter {
+  grid-column: 2;
+  color: #666;
+  font-size: 1.05rem;
+}
+
+@media screen and (max-width: 44rem) {
+  body { font-size: 1.23rem; }
+  .carousel { grid-template-columns: 3rem 1fr 3rem; }
+  .slides { grid-area: 1 / 1 / 2 / -1; }
+  .counter { grid-row: 2; }
+}
+
+@media screen and (max-width: 33rem) {
+  header { flex-direction: column; align-items: flex-start; }
+  address { align-items: flex-start; }
+}
+
+@media print {
+  @page { margin: 0.6in; }
+  html { font-size: 11.5px; }
+  body { max-width: none; padding: 0; }
+  article { padding: 0; }
+  h1 { font-size: 3.5rem; }
+  [role="tablist"]:not([hidden]), .carousel button, .counter { display: none; }
+  .carousel { grid-template-columns: 1fr; }
+  .slides { width: 100%; max-width: 42rem; margin: auto; }
+  li { break-inside: avoid; }
+}
