@@ -30,9 +30,15 @@ tablist.addEventListener('keydown', event => {
 
 const carousel = document.querySelector('.carousel');
 const reel = carousel.querySelector('.slides');
-const slides = reel.querySelectorAll(':scope > figure, :scope > p');
+const slides = [...reel.querySelectorAll(':scope > figure, :scope > p')];
 const counter = carousel.querySelector('.counter');
 let current = 0;
+
+// Shuffle once so navigation and the enlarged view share the same order.
+for (let i = slides.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [slides[i], slides[j]] = [slides[j], slides[i]];
+}
 
 function moveSlide(step) {
   current = (current + step + slides.length) % slides.length;
