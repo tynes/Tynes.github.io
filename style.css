@@ -355,11 +355,12 @@ figcaption {
   .counter { grid-row: 2; }
 }
 
-@media screen and (max-width: 33rem) {
+@media screen and (max-width: 36rem) {
   header { flex-direction: column; align-items: flex-start; }
   address { align-items: flex-start; }
   .socials { margin: 0 0 0 -12px; }
   .socials span { right: auto; left: 12px; }
+  .socials a:last-child span { right: 12px; left: auto; }
 }
 
 @media print {
