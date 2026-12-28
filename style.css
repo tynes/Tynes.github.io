@@ -47,6 +47,12 @@ h1 {
   letter-spacing: -0.035em;
 }
 
+.connect {
+  display: inline-block;
+  margin-top: .35rem;
+  font-style: italic;
+}
+
 address {
   display: flex;
   flex-direction: column;
